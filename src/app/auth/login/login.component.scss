@@ -1,0 +1,438 @@
+/* auth/login.component.scss */
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+}
+
+.login-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* -----------------------------
+ * Left Side: Preview Canvas
+ * ----------------------------- */
+.login-preview-panel {
+  display: none; /* Hidden on mobile by default */
+
+  @media (min-width: 900px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-8) var(--space-4);
+    background: radial-gradient(circle at top left, var(--surface-elevated), var(--surface-base));
+    border-right: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-12) var(--space-12);
+  }
+}
+
+.brand {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.preview-content {
+  max-width: 480px;
+  z-index: 10;
+}
+
+.preview-headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.03em;
+}
+
+.preview-description {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+}
+
+/* The Signature "Saldo Total" Card */
+.signature-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-emphasis);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-subtle);
+  max-width: 360px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.5),
+      0 4px 6px -4px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.signature-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.signature-card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.signature-card-icon {
+  background-color: rgba(16, 185, 129, 0.1); /* transparent accent */
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signature-card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-6);
+}
+
+.signature-card-progress-wrapper {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.signature-card-progress {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); /* subtle glow */
+}
+
+.signature-card-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* -----------------------------
+ * Right Side: Interaction
+ * ----------------------------- */
+.login-auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-4);
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+
+  @media (min-width: 900px) {
+    justify-content: center;
+  }
+}
+
+.auth-container {
+  width: 100%;
+}
+
+.auth-header {
+  margin-bottom: var(--space-8);
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Forms */
+.brand-mobile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  justify-content: center;
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+
+  .brand-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 900px) {
+    display: none;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-action {
+  position: absolute;
+  right: var(--space-3);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+
+  &:hover,
+  &:focus {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+    outline: none;
+  }
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  padding-left: 2.5rem; /* Space for left icon */
+  padding-right: 2.5rem; /* Space for right action */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  &:hover {
+    border-color: var(--border-emphasis);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+/* Form Options (Checkbox & Forgot Password) */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+
+  &:checked ~ .checkbox-custom {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:checked ~ .checkbox-custom:after {
+    display: block;
+  }
+
+  &:focus-visible ~ .checkbox-custom {
+    box-shadow:
+      0 0 0 2px var(--surface-base),
+      0 0 0 4px var(--accent);
+  }
+}
+
+.checkbox-custom {
+  height: 16px;
+  width: 16px;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-emphasis);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:after {
+    content: '';
+    display: none;
+    width: 4px;
+    height: 8px;
+    border: solid var(--surface-base);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-top: -2px;
+  }
+}
+
+.checkbox-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.auth-link {
+  font-size: 0.875rem;
+  color: var(--accent);
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Button */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  background-color: var(--accent);
+  color: var(--surface-base); /* Inverted for contrast */
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+
+  &:hover {
+    background-color: var(--accent-hover);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--surface-base),
+      0 0 0 4px var(--accent);
+  }
+}
+
+.auth-footer {
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.auth-meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.auth-legal {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+
+  a {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}
